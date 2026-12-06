@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --burgundy: #702334;
+  --wine: #511725;
+  --ivory: #fffdf5;
+  --warm-cream: #f7f0e3;
+  --champagne-gold: #c5a46d;
+  --muted-gold: #d9c49b;
+  --dark-text: #493b37;
+  --secondary-text: #8a7770;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-script: var(--font-script);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-arabic: var(--font-arabic);
+
+  --color-burgundy: #702334;
+  --color-wine: #511725;
+  --color-ivory: #fffdf5;
+  --color-cream: #f7f0e3;
+  --color-gold: #c5a46d;
+  --color-gold-muted: #d9c49b;
+  --color-ink: #493b37;
+  --color-ink-muted: #8a7770;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--ivory);
+  color: var(--dark-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory);
+  color: var(--dark-text);
+  font-family: var(--font-serif), Georgia, serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(112, 35, 52, 0.14);
+  color: #511725;
+}
+
+/* Handmade ivory cotton paper texture & subtle Islamic geometric lattice */
+.stationery-ivory-surface {
+  background-color: #fffdf5;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(247, 240, 227, 0.72) 0%, rgba(255, 253, 245, 0) 68%),
+    url("/patterns/paper-grain.svg");
+}
+
+.stationery-cream-surface {
+  background-color: #f7f0e3;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 253, 245, 0.55) 0%, rgba(247, 240, 227, 0.92) 75%),
+    url("/patterns/paper-grain.svg");
+}
+
+.diamond-lattice-overlay {
+  background-image: url("/patterns/islamic-diamond-grid.svg");
+  background-size: 96px 96px;
+}
+
+.star-lattice-overlay {
+  background-image: url("/patterns/islamic-star-lattice.svg");
+  background-size: 120px 120px;
+}
+
+/* Double-line printed stationery frame shadow */
+.stationery-card-shadow {
+  box-shadow:
+    0 24px 60px -28px rgba(81, 23, 37, 0.14),
+    0 4px 16px -6px rgba(197, 164, 109, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.burgundy-card-shadow {
+  box-shadow:
+    0 24px 60px -24px rgba(81, 23, 37, 0.35),
+    0 6px 20px -8px rgba(81, 23, 37, 0.25),
+    inset 0 1px 0 rgba(217, 196, 155, 0.32);
+}
+
+/* Faceted crystal glimpse bevel & pearlescent shimmer */
+.crystal-facet-tile {
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(247, 240, 227, 0.42) 52%,
+    rgba(217, 196, 155, 0.22) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(197, 164, 109, 0.25),
+    0 10px 26px -18px rgba(81, 23, 37, 0.28);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes crystal-glint-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  55% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.crystal-sweep-beam {
+  animation: crystal-glint-sweep 9.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.crystal-hover-beam {
+  transform: translateX(-140%) skewX(-20deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  opacity: 0;
+}
+
+.group:hover .crystal-hover-beam {
+  transform: translateX(220%) skewX(-20deg);
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-sweep-beam,
+  .crystal-hover-beam {
+    animation: none;
+    transition: none;
+    display: none;
+  }
+}
+
+/* Focus ring tailored to royal minimalist palette */
+:focus-visible {
+  outline: 2px solid #c5a46d;
+  outline-offset: 3px;
+}
+
+@media print {
+  .print-hidden {
+    display: none !important;
+  }
+
+  body {
+    background: #fffdf5 !important;
+    color: #493b37 !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+  }
 }

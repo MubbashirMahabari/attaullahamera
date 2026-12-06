@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <path d="M60 4L76 44L116 60L76 76L60 116L44 76L4 60L44 44Z" stroke="#D9C49B" stroke-width="0.6" stroke-opacity="0.18" />
+  <rect x="26" y="26" width="68" height="68" stroke="#D9C49B" stroke-width="0.45" stroke-opacity="0.14" transform="rotate(45 60 60)" />
+  <circle cx="60" cy="60" r="6" stroke="#C5A46D" stroke-width="0.6" stroke-opacity="0.2" />
+</svg>
