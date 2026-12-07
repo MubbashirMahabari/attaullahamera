@@ -66,7 +66,7 @@ function EventCountdownBoard({
     { label: "Days", value: parts ? padTwo(parts.days) : "--" },
     { label: "Hours", value: parts ? padTwo(parts.hours) : "--" },
     { label: "Minutes", value: parts ? padTwo(parts.minutes) : "--" },
-    // { label: "Seconds", value: parts ? padTwo(parts.seconds) : "--" },
+    { label: "Seconds", value: parts ? padTwo(parts.seconds) : "--" },
   ];
 
   const celebrationMessage =

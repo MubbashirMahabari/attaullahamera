@@ -180,15 +180,17 @@ export function CoupleSection() {
               <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
               <p className="mx-auto max-w-xs font-serif text-lg leading-relaxed text-ink">
-                {COUPLE_INFO.bride.parentagePrefix} (
+                {/* {COUPLE_INFO.bride.parentagePrefix} (
                 <span
-                  dir="rtl"
-                  lang="ar"
+                  // dir="rtl"
+                  // lang="ar"
                   className="font-arabic inline-block px-0.5 text-[1.08em] text-burgundy"
                 >
                   {COUPLE_INFO.bride.parentageArabic}
                 </span>
-                ){COUPLE_INFO.bride.parentageSuffix}
+                ){COUPLE_INFO.bride.parentageSuffix} */}
+                  {COUPLE_INFO.bride.parentagePrefix} ({COUPLE_INFO.bride.parentageArabic}) {COUPLE_INFO.bride.parentageSuffix} 
+
               </p>
             </div>
 

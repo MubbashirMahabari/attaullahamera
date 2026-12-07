@@ -2,8 +2,11 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, Menu, Share2, X } from "lucide-react";
+import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "@/lib/constants";
+
+const FIXED_HEADER_OFFSET_PX = 68;
 
 export function Navigation() {
   const prefersReducedMotion = useReducedMotion();
@@ -35,10 +38,38 @@ export function Navigation() {
   }, [menuOpen]);
 
   function scrollToTop() {
+    setMenuOpen(false);
     window.scrollTo({
       top: 0,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
+  }
+
+  function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    setMenuOpen(false);
+
+    if (!href.startsWith("#")) return;
+    const targetId = href.slice(1);
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+
+    event.preventDefault();
+    const targetTop = Math.max(
+      0,
+      targetEl.getBoundingClientRect().top + window.scrollY - FIXED_HEADER_OFFSET_PX
+    );
+
+    if (window.location.hash !== href) {
+      window.history.pushState(null, "", href);
+    }
+
+    // Defer slightly so Framer Motion's drawer exit transition cannot abort scroll on mobile browsers.
+    window.setTimeout(() => {
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }, 60);
   }
 
   return (
@@ -55,7 +86,7 @@ export function Navigation() {
           <a
             href="#hero"
             className="group flex items-center gap-2.5 py-1"
-            onClick={() => setMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, "#hero")}
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-gold bg-burgundy font-display text-xs font-semibold tracking-wider text-ivory transition-colors group-hover:bg-wine">
               A&amp;A
@@ -76,6 +107,7 @@ export function Navigation() {
               <a
                 key={item.href}
                 href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className="relative py-1.5 font-display text-xs font-medium tracking-[0.16em] text-ink uppercase transition-colors hover:text-burgundy after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 hover:after:w-full"
               >
                 {item.label}
@@ -87,6 +119,7 @@ export function Navigation() {
           <div className="flex items-center gap-2">
             <a
               href="#share"
+              onClick={(e) => handleNavClick(e, "#share")}
               className="hidden min-h-[40px] items-center gap-1.5 rounded-sm border border-gold/75 bg-cream/70 px-3.5 py-1.5 font-display text-[11px] font-semibold tracking-[0.16em] text-burgundy uppercase transition-colors hover:border-burgundy hover:bg-burgundy hover:text-ivory sm:inline-flex"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,12 +155,12 @@ export function Navigation() {
               transition={{ duration: 0.25, ease: "easeInOut" }}
               className="overflow-hidden border-t border-gold/45 bg-ivory/98 shadow-lg lg:hidden"
             >
-              <div className="mx-auto flex max-w-6xl flex-col divide-y divide-gold/25 px-4 py-2">
+              <div className="mx-auto flex max-h-[calc(100svh-4rem)] max-w-6xl flex-col divide-y divide-gold/25 overflow-y-auto px-4 py-2">
                 {NAV_LINKS.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className="flex min-h-[46px] items-center justify-between font-display text-xs font-medium tracking-[0.2em] text-burgundy uppercase transition-colors hover:text-wine"
                   >
                     <span>{item.label}</span>

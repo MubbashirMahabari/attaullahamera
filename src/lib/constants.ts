@@ -53,8 +53,8 @@ export const HERO_INVITATION = {
 export const COUPLE_INFO = {
   groom: {
     roleLabel: "THE GROOM",
-    displayName: "Mohammed Attaulla",
-    uppercaseName: "MOHAMMED ATTAULLA",
+    displayName: "Mohammed Attaulla Killedar",
+    uppercaseName: "MOHAMMED ATTAULLA KILLEDAR",
     qualification: "B.Com",
     parentage: "Son of Mohammad Zaheer Killedar",
     origin: "Vijayapura, Karnataka",
@@ -63,7 +63,7 @@ export const COUPLE_INFO = {
     roleLabel: "THE BRIDE",
     displayName: "Amera Hiba Shadmani",
     uppercaseName: "AMERA HIBA SHADMANI",
-    qualification: "M.A B.Ed",
+    qualification: "M.A, B.Ed",
     parentagePrefix: "Daughter of Marhoom Anees Ahmed",
     parentageArabic: ARABIC_TEXTS.rahmatullah,
     parentageSuffix: ", of Bhadravathi.",

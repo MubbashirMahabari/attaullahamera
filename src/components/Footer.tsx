@@ -14,16 +14,22 @@ export function Footer() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl">
-        <p
+        {/* <p
           dir="rtl"
           lang="ar"
           className="font-arabic text-xl text-gold-muted sm:text-2xl"
         >
           {ARABIC_TEXTS.bismillah}
-        </p>
+        </p> */}
 
         <p className="mt-4 font-script text-3xl text-ivory sm:text-4xl">
-          {COUPLE_INFO.groom.displayName} &amp; {COUPLE_INFO.bride.displayName}
+          {COUPLE_INFO.groom.displayName}
+        </p>
+         <p className="mt-4 font-script text-3xl text-ivory sm:text-4xl">
+          &amp;
+        </p>
+         <p className="mt-4 font-script text-3xl text-ivory sm:text-4xl">
+          {COUPLE_INFO.bride.displayName}
         </p>
 
         <div className="mx-auto my-5 flex max-w-md items-center justify-center gap-3" aria-hidden="true">
